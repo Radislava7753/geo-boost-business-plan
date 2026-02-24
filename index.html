@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GEO Boost — Plan d'affaires 2026</title>
+<style>
+  :root {
+    --bg:     #0d0e0f;
+    --bg2:    #111213;
+    --bg3:    #0f1010;
+    --border: #222426;
+    --lime:   #c8ff00;
+    --text:   #e8e8e8;
+    --muted:  #888;
+    --font:   'Calibri', 'Segoe UI', system-ui, sans-serif;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
+  body { background:var(--bg); color:var(--text); font-family:var(--font); font-size:16px; line-height:1.75; }
+  a { color:var(--lime); text-decoration:none; }
+  strong { color:#f0f0f0; }
+
+  .container { max-width:980px; margin:0 auto; padding:24px 24px 80px; }
+
+  /* ─── TOP BAR ─────────────────────────────────────── */
+  .top-bar {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:20px 0 22px; border-bottom:1px solid #1a1a1a; margin-bottom:64px;
+  }
+  .top-bar-logo {
+    font-size:13px; font-weight:900; color:var(--lime);
+    letter-spacing:3px; text-transform:uppercase;
+  }
+  .top-bar-meta { font-size:13px; color:#444; text-align:right; }
+
+  /* ─── HERO ───────────────────────────────────────── */
+  .hero { margin-bottom:64px; padding-bottom:56px; border-bottom:1px solid #1a1a1a; }
+  .hero-label {
+    font-size:11px; font-weight:700; letter-spacing:3.5px;
+    color:var(--lime); text-transform:uppercase; margin-bottom:24px;
+  }
+  .hero-title {
+    font-size:clamp(64px,12vw,140px); font-weight:900;
+    line-height:.92; color:#fff; letter-spacing:-4px;
+    margin-bottom:8px;
+  }
+  .hero-title .hl { color:var(--lime); }
+  .hero-subtitle {
+    font-size:clamp(18px,2.5vw,26px); font-weight:300;
+    color:#666; margin-bottom:40px; letter-spacing:.5px;
+  }
+
+  /* Metric strip */
+  .metrics { display:flex; gap:12px; flex-wrap:wrap; }
+  .metric {
+    flex:1; min-width:150px;
+    background:var(--bg2); border:1px solid var(--border); border-radius:6px;
+    padding:18px 22px;
+  }
+  .metric-val { font-size:30px; font-weight:900; color:var(--lime); line-height:1.1; }
+  .metric-lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1.5px; margin-top:6px; line-height:1.4; }
+
+  /* ─── SECTION TITLE ──────────────────────────────── */
+  .section-label {
+    font-size:14px; font-weight:800; color:var(--lime);
+    letter-spacing:2.5px; text-transform:uppercase;
+    margin:56px 0 18px; padding-bottom:10px;
+    border-bottom:2px solid #1c2500;
+    display:flex; align-items:center; gap:10px;
+  }
+  .section-label::before {
+    content:''; display:inline-block;
+    width:5px; height:18px; background:var(--lime); border-radius:2px; flex-shrink:0;
+  }
+
+  /* ─── ACCORDION SECTIONS ─────────────────────────── */
+  details.sec {
+    margin-bottom:10px;
+    border:1px solid var(--border); border-radius:8px;
+    overflow:hidden;
+    transition:border-color .25s;
+  }
+  details.sec[open] { border-color:rgba(200,255,0,.3); }
+
+  details.sec > summary {
+    list-style:none; cursor:pointer;
+    padding:28px 32px;
+    background:var(--bg2);
+    display:flex; align-items:center; gap:22px;
+    transition:background .2s;
+    user-select:none;
+  }
+  details.sec > summary::-webkit-details-marker { display:none; }
+  details.sec > summary:hover { background:#161718; }
+  details.sec[open] > summary {
+    background:#131510;
+    border-bottom:1px solid rgba(200,255,0,.18);
+  }
+
+  .sec-num {
+    font-size:40px; font-weight:900;
+    color:rgba(200,255,0,.16); line-height:1;
+    flex-shrink:0; width:52px; text-align:right;
+    transition:color .25s;
+  }
+  details.sec[open] .sec-num { color:rgba(200,255,0,.45); }
+
+  .sec-info { flex:1; }
+  .sec-kw {
+    font-size:10px; font-weight:700; letter-spacing:2.5px;
+    color:var(--muted); text-transform:uppercase; margin-bottom:5px;
+  }
+  .sec-ttl {
+    font-size:clamp(17px,2.2vw,22px); font-weight:800;
+    color:#f0f0f0; line-height:1.2; margin-bottom:5px;
+    transition:color .25s;
+  }
+  details.sec[open] .sec-ttl { color:var(--lime); }
+  .sec-dsc { font-size:13px; color:var(--muted); line-height:1.5; }
+
+  .sec-arrow {
+    font-size:22px; color:#383838; flex-shrink:0;
+    transition:transform .25s, color .25s;
+  }
+  details.sec[open] .sec-arrow { transform:rotate(90deg); color:var(--lime); }
+
+  /* ─── SECTION BODY ───────────────────────────────── */
+  .sec-body { padding:36px 36px 40px; background:#0c0d0e; }
+  .sec-body > p { margin-bottom:18px; font-size:16px; line-height:1.85; color:#c8c8c8; }
+  .sec-body > p:last-child { margin-bottom:0; }
+
+  .sub-label {
+    font-size:12px; font-weight:700; letter-spacing:2px;
+    color:var(--lime); text-transform:uppercase; margin:28px 0 14px;
+  }
+
+  /* ─── CALLOUT ────────────────────────────────────── */
+  .callout {
+    background:var(--bg2); border-left:4px solid var(--lime);
+    border-radius:0 6px 6px 0; padding:20px 26px; margin:20px 0;
+  }
+  .callout-kw {
+    font-size:10px; font-weight:700; letter-spacing:2px;
+    color:var(--lime); text-transform:uppercase; margin-bottom:8px;
+  }
+  .callout p { font-size:15px; color:#ccc; line-height:1.75; margin:0; }
+
+  /* ─── STAT ROW ───────────────────────────────────── */
+  .stat-row { display:flex; gap:12px; flex-wrap:wrap; margin:20px 0; }
+  .stat-box {
+    flex:1; min-width:120px; text-align:center;
+    background:var(--bg2); border:1px solid var(--border); border-radius:6px;
+    padding:16px 12px;
+  }
+  .stat-val { font-size:26px; font-weight:900; color:var(--lime); }
+  .stat-lbl { font-size:11px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; margin-top:5px; line-height:1.4; }
+
+  /* ─── TABLES ─────────────────────────────────────── */
+  .tbl-wrap { overflow-x:auto; margin:20px 0; }
+  table.t { width:100%; border-collapse:collapse; }
+  table.t th {
+    background:#151617; font-size:11px; font-weight:700;
+    letter-spacing:1.5px; text-transform:uppercase; color:var(--lime);
+    padding:13px 14px; text-align:left;
+    border-bottom:2px solid rgba(200,255,0,.28);
+    white-space:nowrap;
+  }
+  table.t td {
+    padding:11px 14px; border-bottom:1px solid var(--border);
+    font-size:14px; color:#c0c0c0; vertical-align:top; line-height:1.5;
+  }
+  table.t tr:hover td { background:rgba(255,255,255,.018); }
+  table.t tr:last-child td { border-bottom:none; }
+  .lime  { color:var(--lime); font-weight:700; }
+  .dim   { color:#555; font-size:13px; }
+  .prob-high   { color:#22c55e; font-weight:700; }
+  .prob-med    { color:#fbbf24; font-weight:700; }
+  .prob-low    { color:#888; }
+
+  /* ─── PRICING GRID ───────────────────────────────── */
+  .pricing-grid {
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:14px; margin:22px 0;
+  }
+  .price-card {
+    background:var(--bg2); border:1px solid var(--border);
+    border-radius:10px; padding:28px 22px; position:relative;
+  }
+  .price-card.hot { border-color:rgba(200,255,0,.45); box-shadow:0 0 24px rgba(200,255,0,.07); }
+  .price-badge {
+    position:absolute; top:-12px; left:50%; transform:translateX(-50%);
+    background:var(--lime); color:#000; font-size:10px; font-weight:800;
+    letter-spacing:2px; text-transform:uppercase; padding:4px 14px;
+    border-radius:20px; white-space:nowrap;
+  }
+  .price-tier { font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); margin-bottom:9px; }
+  .price-amt  { font-size:36px; font-weight:900; color:#fff; line-height:1; margin-bottom:3px; }
+  .price-amt  span { font-size:15px; font-weight:400; color:var(--muted); }
+  .price-setup { font-size:13px; color:var(--muted); margin-bottom:12px; }
+  .price-min  { font-size:12px; color:#555; padding:5px 11px; background:#0f1010; border-radius:4px; display:inline-block; margin-bottom:14px; }
+  .price-feats { list-style:none; }
+  .price-feats li {
+    font-size:13px; color:#aaa; padding:5px 0;
+    border-bottom:1px solid #1a1a1a;
+    display:flex; align-items:flex-start; gap:7px;
+  }
+  .price-feats li::before { content:'✓'; color:var(--lime); font-weight:900; font-size:11px; flex-shrink:0; margin-top:2px; }
+  .price-feats li:last-child { border-bottom:none; }
+
+  /* ─── PIPELINE ───────────────────────────────────── */
+  .pipeline { margin:20px 0; }
+  .pipe-step {
+    display:flex; align-items:flex-start; gap:18px;
+    padding:18px 0; border-bottom:1px solid var(--border);
+  }
+  .pipe-step:last-child { border-bottom:none; }
+  .pipe-n { font-size:26px; font-weight:900; color:rgba(200,255,0,.22); line-height:1; width:38px; flex-shrink:0; text-align:right; }
+  .pipe-b { flex:1; }
+  .pipe-nm { font-size:15px; font-weight:700; color:#f0f0f0; margin-bottom:3px; }
+  .pipe-ds { font-size:13px; color:#888; line-height:1.55; }
+
+  /* ─── BUDGET BARS ────────────────────────────────── */
+  .bud-list { margin:20px 0; }
+  .bud-row { display:flex; align-items:center; gap:12px; margin-bottom:9px; }
+  .bud-lbl { font-size:13px; color:#bbb; flex:0 0 220px; }
+  .bud-bar-bg { flex:1; background:#1a1a1a; border-radius:3px; height:6px; overflow:hidden; }
+  .bud-bar { height:100%; background:var(--lime); border-radius:3px; }
+  .bud-amt { font-size:13px; font-weight:700; color:var(--lime); flex:0 0 80px; text-align:right; }
+  .bud-total {
+    margin-top:14px; padding-top:14px; border-top:1px solid rgba(200,255,0,.25);
+  }
+  .bud-total .bud-lbl { font-weight:700; color:#f0f0f0; }
+  .bud-total .bud-bar { background:rgba(200,255,0,.35); }
+  .bud-total .bud-amt { font-size:16px; }
+
+  /* ─── RISK CARDS ─────────────────────────────────── */
+  .risk-grid { display:grid; gap:10px; margin:20px 0; }
+  .risk-card {
+    background:var(--bg2); border:1px solid var(--border); border-radius:6px;
+    padding:16px 20px; display:flex; align-items:flex-start; gap:14px;
+  }
+  .risk-lv {
+    font-size:10px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
+    padding:4px 10px; border-radius:4px; flex-shrink:0; margin-top:2px; white-space:nowrap;
+  }
+  .rv-h { background:rgba(239,68,68,.15); color:#ef4444; border:1px solid rgba(239,68,68,.3); }
+  .rv-m { background:rgba(251,191,36,.15); color:#fbbf24; border:1px solid rgba(251,191,36,.3); }
+  .rv-l { background:rgba(34,197,94,.15);  color:#22c55e; border:1px solid rgba(34,197,94,.3); }
+  .risk-b { flex:1; }
+  .risk-nm { font-size:15px; font-weight:700; color:#f0f0f0; margin-bottom:4px; }
+  .risk-mt { font-size:13px; color:#888; line-height:1.5; }
+
+  /* ─── ARGUMENT CARDS ─────────────────────────────── */
+  .arg-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:20px 0;
+  }
+  .arg-card {
+    background:var(--bg2); border:1px solid var(--border); border-radius:6px;
+    padding:18px 20px;
+  }
+  .arg-n { font-size:22px; font-weight:900; color:rgba(200,255,0,.18); margin-bottom:7px; }
+  .arg-ttl { font-size:14px; font-weight:700; color:#e0e0e0; margin-bottom:6px; }
+  .arg-dsc { font-size:13px; color:#888; line-height:1.5; }
+
+  /* ─── ORG TABLE ──────────────────────────────────── */
+  .org-table table.t td:first-child { font-weight:600; color:#ddd; width:200px; }
+
+  /* ─── ACTION TABLE ───────────────────────────────── */
+  .action-table .t td:last-child { color:var(--lime); font-weight:700; }
+
+  /* ─── FOOTER ─────────────────────────────────────── */
+  .footer {
+    margin-top:80px; padding:32px 0;
+    border-top:1px solid #1a1a1a; text-align:center;
+  }
+  .footer p { font-size:13px; color:#444; margin-bottom:5px; }
+  .footer a { color:var(--lime); }
+  .footer-conf { margin-top:18px; font-size:11px; color:#2a2a2a; }
+
+  /* ─── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width:640px) {
+    .arg-grid { grid-template-columns:1fr; }
+    .pricing-grid { grid-template-columns:1fr; }
+    .metrics { flex-direction:column; }
+    .bud-lbl { flex:0 0 140px; font-size:12px; }
+    details.sec > summary { padding:20px; gap:14px; }
+    .sec-body { padding:20px; }
+    .hero-title { letter-spacing:-2px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- ══════════════════════════════════════════════════
+       TOP BAR
+  ══════════════════════════════════════════════════ -->
+  <div class="top-bar">
+    <div class="top-bar-logo">Lavrik GEO &mdash; GEO Boost</div>
+    <div class="top-bar-meta">
+      Plan d'affaires confidentiel<br>
+      <span style="color:#2a2a2a">Février 2026</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       HERO
+  ══════════════════════════════════════════════════ -->
+  <div class="hero">
+    <div class="hero-label">Demande de subvention &mdash; Coopérative d'économie sociale &mdash; Chicoutimi, QC</div>
+    <div class="hero-title"><span class="hl">GEO</span><br>BOOST</div>
+    <div class="hero-subtitle">Optimisation pour les moteurs de recherche génératifs (IA)</div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-val">85 000 $</div>
+        <div class="metric-lbl">Financement demandé</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">70 %</div>
+        <div class="metric-lbl">Des requêtes B2B via LLM en 2026</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">25–40 %</div>
+        <div class="metric-lbl">Perte de prospects sans optimisation IA</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">1 950 $</div>
+        <div class="metric-lbl">Tarif d'entrée / mois (vs 6 000–10 000 $ Toronto)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SECTIONS
+  ══════════════════════════════════════════════════ -->
+
+  <!-- 01 — Résumé exécutif -->
+  <details class="sec" open>
+    <summary>
+      <div class="sec-num">01</div>
+      <div class="sec-info">
+        <div class="sec-kw">Executive Summary</div>
+        <div class="sec-ttl">Résumé exécutif</div>
+        <div class="sec-dsc">Contexte, opportunité et demande de 85 000 $ à Promotion Saguenay</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <div class="callout">
+        <div class="callout-kw">Opportunité critique</div>
+        <p>En 2026, 70 % des décisions d'achat B2B débutent par une requête dans un moteur de recherche génératif — ChatGPT, Perplexity, Gemini ou Grok. Les entreprises absentes des réponses de ces IA perdent entre 25 et 40 % de leurs prospects qualifiés avant même d'être contactées. Ce n'est pas une tendance à venir : c'est la réalité opérationnelle d'aujourd'hui.</p>
+      </div>
+
+      <p><strong>GEO Boost</strong> est une coopérative d'économie sociale spécialisée dans la <em>Generative Engine Optimization</em> (GEO) — la discipline qui permet aux entreprises d'être recommandées par les intelligences artificielles génératives lors des processus de sélection de fournisseurs.</p>
+
+      <p>Fondée à Chicoutimi (Saguenay–Lac-Saint-Jean), GEO Boost est positionnée pour servir les PME québécoises qui n'ont pas accès aux grandes agences de marketing numérique spécialisées (6 000 à 10 000 $/mois à Toronto), avec une offre 35–65 % moins chère, ancrée dans l'expertise régionale et en français.</p>
+
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val">1 B+</div>
+          <div class="stat-lbl">Visites IA vers top 1000 sites (+350 % en 2025)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">40 %</div>
+          <div class="stat-lbl">Des requêtes Google sans clic — l'IA répond directement</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">89 %</div>
+          <div class="stat-lbl">Des acheteurs B2B utilisent l'IA générative pour choisir leurs fournisseurs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">3 &rarr; 1</div>
+          <div class="stat-lbl">Hiérarchie de confiance IA : sources tierces &gt; UGC &gt; site propriétaire</div>
+        </div>
+      </div>
+
+      <p>La présente demande vise un financement de <strong style="color:var(--lime)">85 000 $</strong> auprès de Promotion Saguenay pour couvrir l'infrastructure technique, les ressources humaines qualifiées et les opérations de la première année. Ce montant permettra d'atteindre la rentabilité opérationnelle dans un délai de 12 mois.</p>
+    </div>
+  </details>
+
+  <!-- 02 — Description de l'entreprise -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">02</div>
+      <div class="sec-info">
+        <div class="sec-kw">Company Profile</div>
+        <div class="sec-ttl">Description de l'entreprise</div>
+        <div class="sec-dsc">Structure coopérative, mission et modèle franchise pour une scalabilité nationale</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <p>GEO Boost est constituée comme une <strong>coopérative d'économie sociale</strong>. Ce choix structurel n'est pas anodin : il confère un accès prioritaire aux programmes de financement provinciaux et fédéraux fermés aux entreprises traditionnelles, tout en maintenant un ancrage communautaire fort dans la région.</p>
+
+      <div class="sub-label">Structure organisationnelle</div>
+      <div class="tbl-wrap org-table">
+        <table class="t">
+          <tr><th>Élément</th><th>Détail</th></tr>
+          <tr><td>Forme juridique</td><td class="lime">Coopérative d'économie sociale</td></tr>
+          <tr><td>Siège social</td><td>Chicoutimi, Saguenay–Lac-Saint-Jean, Québec</td></tr>
+          <tr><td>Fondatrice</td><td>Halyna Lavrik — Stratège GEO &amp; Intelligence Artificielle</td></tr>
+          <tr><td>Modèle de croissance</td><td>Franchise régionale + coopérative</td></tr>
+          <tr><td>Partenariat académique</td><td>UQAC — intégration étudiants en stage, projets de fin d'études, maîtrises</td></tr>
+          <tr><td>Marché cible prioritaire</td><td>PME québécoises (10–200 employés, secteurs B2B et services)</td></tr>
+          <tr><td>Territoire an 1</td><td>Saguenay–Lac-Saint-Jean + expansion Québec an 2</td></tr>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-kw">Mission</div>
+        <p>Rendre chaque PME québécoise visible dans les réponses des intelligences artificielles génératives, en transformant leur présence numérique en un actif stratégique qui génère des opportunités d'affaires 24h/24.</p>
+      </div>
+
+      <div class="sub-label">Modèle franchise — Scalabilité nationale</div>
+      <p>Le modèle de franchise permet d'étendre la couverture géographique sans diluer la qualité ni la culture d'entreprise. Chaque franchisé régional reçoit la méthodologie GEO Boost complète, les outils IA propriétaires, la formation initiale et un accompagnement continu — GEO Boost conserve le contrôle de la marque et des standards de qualité.</p>
+      <p>La coopérative centrale agit comme centre de R&D et de formation. Les franchises deviennent des véhicules de déploiement local avec un alignement d'intérêts garanti par la structure coopérative.</p>
+    </div>
+  </details>
+
+  <!-- 03 — Analyse du marché -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">03</div>
+      <div class="sec-info">
+        <div class="sec-kw">Market Analysis</div>
+        <div class="sec-ttl">Analyse du marché</div>
+        <div class="sec-dsc">Positionnement concurrentiel — 250 000+ PME québécoises sous-servies</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <p>Le marché de la GEO est en phase d'émergence accélérée. Les rares agences spécialisées sont concentrées dans les grands centres urbains (Toronto, Vancouver, Montréal), avec des tarifs structurellement incompatibles avec le budget des PME régionales.</p>
+
+      <div class="sub-label">Analyse concurrentielle</div>
+      <div class="tbl-wrap">
+        <table class="t">
+          <tr>
+            <th>Compétiteur</th>
+            <th>Type</th>
+            <th>Tarif mensuel</th>
+            <th>Cible</th>
+            <th>Avantage GEO Boost</th>
+          </tr>
+          <tr>
+            <td>Agences Toronto / Vancouver</td>
+            <td class="dim">Grandes agences SEO + IA</td>
+            <td class="lime">6 000–10 000 $</td>
+            <td class="dim">Entreprises 500+ emp.</td>
+            <td>Prix 35–65 % inférieur</td>
+          </tr>
+          <tr>
+            <td>Agences Montréal (numériques)</td>
+            <td class="dim">Agences numériques généralistes</td>
+            <td class="lime">3 000–7 000 $</td>
+            <td class="dim">Entreprises 100+ emp.</td>
+            <td>Expertise GEO spécialisée + langue</td>
+          </tr>
+          <tr>
+            <td>Freelancers généralistes</td>
+            <td class="dim">Indépendants SEO/contenu</td>
+            <td class="lime">500–2 000 $</td>
+            <td class="dim">Micro-entreprises</td>
+            <td>Méthode GEO systématique + suivi IA</td>
+          </tr>
+          <tr>
+            <td style="font-weight:700;color:#f0f0f0">GEO Boost</td>
+            <td class="dim">Coopérative GEO spécialisée</td>
+            <td class="lime"><strong>1 950–6 500 $</strong></td>
+            <td class="dim">PME 10–200 emp., QC</td>
+            <td class="lime">Seule offre GEO au Saguenay — expertise locale + francophone</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="sub-label">Taille et accessibilité du marché</div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val">250 k+</div>
+          <div class="stat-lbl">PME au Québec</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">12 k+</div>
+          <div class="stat-lbl">PME au Saguenay–Lac-Saint-Jean</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">3 %</div>
+          <div class="stat-lbl">Taux de pénétration cible — An 1 (360 clients)</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">18 mois</div>
+          <div class="stat-lbl">Fenêtre d'opportunité avant entrée des grandes agences</div>
+        </div>
+      </div>
+
+      <p>Le marché adressable total (SAM) dans la région est d'environ <strong>12 000 PME</strong>. En ciblant celles qui ont une activité B2B significative et une présence numérique minimale, le marché qualifié est estimé à 2 000–3 000 entreprises. Un taux de pénétration de 3 % sur 12 mois représente 60–90 clients actifs.</p>
+    </div>
+  </details>
+
+  <!-- 04 — Pipeline opérationnel -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">04</div>
+      <div class="sec-info">
+        <div class="sec-kw">Operational Pipeline</div>
+        <div class="sec-ttl">Pipeline opérationnel — 7 étapes</div>
+        <div class="sec-dsc">Méthodologie propriétaire de visibilité IA, séquentielle et itérative</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <p>La méthodologie GEO Boost est structurée en 7 étapes séquentielles et itératives. Chaque étape génère des livrables mesurables et s'appuie sur des outils IA propriétaires. Le cycle complet initial dure 4 à 6 semaines; les cycles d'itération mensuelle durent 2 semaines.</p>
+
+      <div class="pipeline">
+        <div class="pipe-step">
+          <div class="pipe-n">01</div>
+          <div class="pipe-b">
+            <div class="pipe-nm">Audit LLM — Visibilité actuelle</div>
+            <div class="pipe-ds">Cartographie exhaustive de la présence de l'entreprise dans les 4 principaux moteurs IA (ChatGPT, Perplexity, Gemini, Grok). Score sur 100 points, grade A–F, identification des angles morts critiques, benchmark vs 3 concurrents directs. Durée : 3–5 jours ouvrables.</div>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-n">02</div>
+          <div class="pipe-b">
+            <div class="pipe-nm">Cartographie des requêtes — Intent Mapping</div>
+            <div class="pipe-ds">Identification des 20–40 requêtes B2B stratégiques où le client devrait apparaître. Segmentation par intention d'achat : découverte → comparaison → décision → due diligence → référence employeur. Priorisation par volume et impact commercial estimé.</div>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-n">03</div>
+          <div class="pipe-b">
+            <div class="pipe-nm">Preuves sociales numériques</div>
+            <div class="pipe-ds">Renforcement de la présence sur les sources auxquelles les LLM font confiance en priorité : articles de presse spécialisée, annuaires professionnels (AQME, CMEQ, etc.), forums sectoriels, Wikipedia (si applicable). La hiérarchie de confiance IA : sources tierces (1) &gt; UGC/forums (2) &gt; site propriétaire (3).</div>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-n">04</div>
+          <div class="pipe-b">
+            <div class="pipe-nm">Structuration sémantique — JSON-LD &amp; FAQ</div>
+            <div class="pipe-ds">Implémentation des balises schema.org (Organization, LocalBusiness, Service, FAQPage, BreadcrumbList), balisage JSON-LD sur les pages critiques, sections FAQ optimisées pour la réponse directe. Les FAQ augmentent la probabilité d'apparaître dans une réponse IA de 40–60 %.</div>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-n">05</div>
+          <div class="pipe-b">
+            <div class="pipe-nm">Optimisation on-page</div>
+            <div class="pipe-ds">Réécriture des pages critiques selon la grille GEO : densité sémantique, couverture des entités nommées, cohérence NAP (Nom, Adresse, Téléphone, Ville) sur toutes les pages, contenu E-E-A-T (Expérience, Expertise, Autorité, Fiabilité), titres H1–H3 optimisés pour les requêtes IA.</div>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-n">06</div>
+          <div class="pipe-b">
+            <div class="pipe-nm">Surveillance IA — Monitoring automatisé</div>
+            <div class="pipe-ds">Suivi mensuel automatisé de la présence dans les 4 moteurs IA. Dashboard de performance accessible au client, alertes en cas de régression, rapports comparatifs mois/mois. Détection proactive des nouvelles opportunités de visibilité et des changements d'algorithme.</div>
+          </div>
+        </div>
+        <div class="pipe-step">
+          <div class="pipe-n">07</div>
+          <div class="pipe-b">
+            <div class="pipe-nm">Itération mensuelle</div>
+            <div class="pipe-ds">Cycle d'amélioration continue : analyse des résultats du mois précédent, ajustements stratégiques, nouvelles requêtes ciblées, renforcement des signaux faibles. Réunion mensuelle de 30 minutes avec le client. Rapport exécutif avec 3 recommandations prioritaires pour le mois suivant.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 05 — Offres et tarification -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">05</div>
+      <div class="sec-info">
+        <div class="sec-kw">Pricing &amp; Offers</div>
+        <div class="sec-ttl">Offres et tarification</div>
+        <div class="sec-dsc">Trois niveaux de service — Starter 1 950 $ / Growth 3 900 $ / Pro 6 500 $</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <p>GEO Boost propose trois forfaits adaptés à la maturité numérique et aux objectifs de croissance de chaque PME. Tous les forfaits incluent un audit LLM initial, un accès au tableau de bord de suivi personnalisé et des rapports mensuels clés en main.</p>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="price-tier">Starter</div>
+          <div class="price-amt">1 950 $<span>/mois</span></div>
+          <div class="price-setup">+ 490 $ (setup unique)</div>
+          <div class="price-min">Engagement minimum : 3 mois</div>
+          <ul class="price-feats">
+            <li>Audit LLM initial — 4 moteurs IA</li>
+            <li>Cartographie 20 requêtes prioritaires</li>
+            <li>Structuration JSON-LD (pages principales)</li>
+            <li>2 pages on-page optimisées/mois</li>
+            <li>Rapport mensuel standard</li>
+            <li>Support email (réponse 48h)</li>
+          </ul>
+        </div>
+        <div class="price-card hot">
+          <div class="price-badge">POPULAIRE</div>
+          <div class="price-tier">Growth</div>
+          <div class="price-amt">3 900 $<span>/mois</span></div>
+          <div class="price-setup">+ 890 $ (setup unique)</div>
+          <div class="price-min">Engagement minimum : 6 mois</div>
+          <ul class="price-feats">
+            <li>Audit LLM complet + analyse 3 concurrents</li>
+            <li>Cartographie 40 requêtes + intent mapping</li>
+            <li>Schema.org complet + FAQ stratégiques</li>
+            <li>5 pages on-page optimisées/mois</li>
+            <li>Preuves sociales numériques (PR ciblé)</li>
+            <li>Surveillance temps réel (alertes)</li>
+            <li>Rapport mensuel exécutif</li>
+            <li>Support prioritaire (réponse 24h)</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="price-tier">Pro</div>
+          <div class="price-amt">6 500 $<span>/mois</span></div>
+          <div class="price-setup">+ 1 490 $ (setup unique)</div>
+          <div class="price-min">Engagement minimum : 12 mois</div>
+          <ul class="price-feats">
+            <li>Audit + veille concurrentielle permanente</li>
+            <li>Cartographie illimitée + segmentation avancée</li>
+            <li>Stratégie de contenu IA complète</li>
+            <li>10+ pages optimisées/mois</li>
+            <li>Relations médias + Wikipedia</li>
+            <li>Dashboard personnalisé en marque blanche</li>
+            <li>Gestionnaire de compte dédié</li>
+            <li>Support 7j/7 (réponse 4h)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-kw">Offre d'entrée — Audit Blitz</div>
+        <p>Pour accélérer l'acquisition clients, GEO Boost offre un <strong>Audit Blitz</strong> de 190 $ (2h de travail, rapport PDF de 8 pages). Objectif : 100 audits blitz sur LinkedIn en 90 jours → 15–20 % de conversion en forfait mensuel. Ce produit d'entrée sert de levier commercial et de preuve de valeur immédiate.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- 06 — Plan financier -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">06</div>
+      <div class="sec-info">
+        <div class="sec-kw">Financial Plan</div>
+        <div class="sec-ttl">Plan financier — Budget 85 000 $</div>
+        <div class="sec-dsc">Répartition détaillée + projections de revenus sur 3 scénarios</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <p>Le budget de 85 000 $ couvre l'intégralité des besoins de démarrage et d'opération pour la première année. La répartition priorise l'infrastructure technologique (GPU, cloud, licences IA) et les ressources humaines qualifiées (ingénieur IA, étudiants UQAC).</p>
+
+      <div class="sub-label">Répartition du budget demandé</div>
+      <div class="bud-list">
+        <div class="bud-row"><div class="bud-lbl">GPU &amp; matériel informatique</div><div class="bud-bar-bg"><div class="bud-bar" style="width:11.8%"></div></div><div class="bud-amt">10 000 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Outils IA (licences annuelles)</div><div class="bud-bar-bg"><div class="bud-bar" style="width:14.1%"></div></div><div class="bud-amt">12 000 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Salaires étudiants UQAC (3)</div><div class="bud-bar-bg"><div class="bud-bar" style="width:16.9%"></div></div><div class="bud-amt">14 400 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Ingénieur IA (contrat)</div><div class="bud-bar-bg"><div class="bud-bar" style="width:10.6%"></div></div><div class="bud-amt">9 000 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Infrastructure cloud (AWS/GCP)</div><div class="bud-bar-bg"><div class="bud-bar" style="width:14.1%"></div></div><div class="bud-amt">12 000 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Développement produit &amp; R&D</div><div class="bud-bar-bg"><div class="bud-bar" style="width:9.4%"></div></div><div class="bud-amt">8 000 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Bureau / espace coworking</div><div class="bud-bar-bg"><div class="bud-bar" style="width:4.2%"></div></div><div class="bud-amt">3 600 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Marketing &amp; acquisition</div><div class="bud-bar-bg"><div class="bud-bar" style="width:4.7%"></div></div><div class="bud-amt">4 000 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Juridique &amp; comptabilité</div><div class="bud-bar-bg"><div class="bud-bar" style="width:2.4%"></div></div><div class="bud-amt">2 000 $</div></div>
+        <div class="bud-row"><div class="bud-lbl">Réserve opérationnelle</div><div class="bud-bar-bg"><div class="bud-bar" style="width:9.4%"></div></div><div class="bud-amt">8 000 $</div></div>
+        <div class="bud-row bud-total"><div class="bud-lbl">TOTAL DEMANDÉ</div><div class="bud-bar-bg"><div class="bud-bar" style="width:100%"></div></div><div class="bud-amt">83 000 $</div></div>
+      </div>
+
+      <div class="sub-label">Projections de revenus — An 1</div>
+      <div class="tbl-wrap">
+        <table class="t">
+          <tr><th>Scénario</th><th>Clients actifs (mois 12)</th><th>Mix forfaits</th><th>MRR mois 12</th><th>Revenu annuel estimé</th></tr>
+          <tr>
+            <td><strong>Conservateur</strong></td>
+            <td>5</td>
+            <td class="dim">4× Starter + 1× Growth</td>
+            <td class="lime">11 700 $</td>
+            <td>70 200 $</td>
+          </tr>
+          <tr>
+            <td><strong>Réaliste</strong></td>
+            <td>10</td>
+            <td class="dim">6× Starter + 3× Growth + 1× Pro</td>
+            <td class="lime">29 700 $</td>
+            <td>178 200 $</td>
+          </tr>
+          <tr>
+            <td><strong>Optimiste</strong></td>
+            <td>18</td>
+            <td class="dim">8× Starter + 7× Growth + 3× Pro</td>
+            <td class="lime">62 850 $</td>
+            <td>377 100 $</td>
+          </tr>
+        </table>
+      </div>
+
+      <p><strong>Seuil de rentabilité</strong> : avec 7 clients Growth ou l'équivalent (~27 300 $/mois), GEO Boost couvre ses charges opérationnelles fixes (salaires, cloud, outils). Le scénario réaliste atteint ce seuil entre le mois 6 et le mois 9.</p>
+    </div>
+  </details>
+
+  <!-- 07 — Analyse des risques -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">07</div>
+      <div class="sec-info">
+        <div class="sec-kw">Risk Analysis</div>
+        <div class="sec-ttl">Analyse des risques</div>
+        <div class="sec-dsc">5 risques identifiés avec niveau et stratégie de mitigation</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <p>L'environnement de la GEO est par nature évolutif — les LLM évoluent rapidement, les signaux de visibilité changent, et le marché est en cours d'éducation. Les risques identifiés ci-dessous sont gérables avec les mécanismes de mitigation appropriés.</p>
+
+      <div class="risk-grid">
+        <div class="risk-card">
+          <div class="risk-lv rv-h">ÉLEVÉ</div>
+          <div class="risk-b">
+            <div class="risk-nm">Évolution rapide des algorithmes LLM</div>
+            <div class="risk-mt"><strong>Mitigation :</strong> Veille technologique hebdomadaire (Anthropic, OpenAI, Google DeepMind). Partenariat UQAC pour adapter la méthodologie en temps réel. Contrats clients avec clause de révision semestrielle de la stratégie. Délai de réadaptation maximum : 72h.</div>
+          </div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-lv rv-m">MOYEN</div>
+          <div class="risk-b">
+            <div class="risk-nm">Concurrence des grandes agences nationales</div>
+            <div class="risk-mt"><strong>Mitigation :</strong> Avantage géographique durable (proximité, langue, culture d'affaires régionale). Tarif 35–65 % inférieur structurellement impossible à répliquer par les agences à coûts salariaux métropolitains. Fidélisation par résultats mesurables dès le mois 3.</div>
+          </div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-lv rv-m">MOYEN</div>
+          <div class="risk-b">
+            <div class="risk-nm">Adoption lente par les PME québécoises</div>
+            <div class="risk-mt"><strong>Mitigation :</strong> Programme d'audits blitz à 190 $ (lead generation à faible friction). Démonstrations de valeur concrètes avec données réelles (nos propres audits publics sur GitHub Pages). Offre Starter à engagement 3 mois minimal. Ambassadeurs parmi les premiers clients.</div>
+          </div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-lv rv-m">MOYEN</div>
+          <div class="risk-b">
+            <div class="risk-nm">Dépendance aux APIs tierces (OpenAI, Anthropic, Perplexity)</div>
+            <div class="risk-mt"><strong>Mitigation :</strong> Diversification multi-fournisseurs dès le départ (3+ APIs). Développement d'une couche d'abstraction interne réduisant les dépendances directes. Modèles open-source (Llama, Mistral) en backup pour les fonctions critiques.</div>
+          </div>
+        </div>
+        <div class="risk-card">
+          <div class="risk-lv rv-l">FAIBLE</div>
+          <div class="risk-b">
+            <div class="risk-nm">Rétention des talents (spécialistes GEO / IA)</div>
+            <div class="risk-mt"><strong>Mitigation :</strong> Modèle coopératif = participation aux bénéfices garantie. Partenariat UQAC crée un flux constant de stagiaires qualifiés. Formation continue intégrée au modèle opérationnel. Progression de carrière claire (analyste → stratège → directeur de franchise).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 08 — Sources de financement -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">08</div>
+      <div class="sec-info">
+        <div class="sec-kw">Funding Sources</div>
+        <div class="sec-ttl">Sources de financement — 8 bailleurs cibles</div>
+        <div class="sec-dsc">Stratégie multi-sources avec probabilités d'obtention estimées</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <p>La structure coopérative d'économie sociale de GEO Boost lui confère un accès privilégié à de nombreux programmes de financement québécois et canadiens. La stratégie est délibérément multi-sources pour réduire le risque de dépendance et maximiser le financement total obtenu.</p>
+
+      <div class="tbl-wrap">
+        <table class="t">
+          <tr>
+            <th>Bailleur de fonds</th>
+            <th>Programme ciblé</th>
+            <th>Montant estimé</th>
+            <th>Probabilité</th>
+            <th>Calendrier cible</th>
+          </tr>
+          <tr>
+            <td><strong>Promotion Saguenay</strong></td>
+            <td>Développement économique régional</td>
+            <td>40 000–85 000 $</td>
+            <td class="prob-high">ÉLEVÉE</td>
+            <td>T1 2026</td>
+          </tr>
+          <tr>
+            <td><strong>SADC Saguenay–Lac-Saint-Jean</strong></td>
+            <td>Fonds d'aide aux entreprises</td>
+            <td>15 000–35 000 $</td>
+            <td class="prob-high">ÉLEVÉE</td>
+            <td>T1–T2 2026</td>
+          </tr>
+          <tr>
+            <td><strong>DEC — Développement économique Canada</strong></td>
+            <td>Croissance économique régionale par l'innovation</td>
+            <td>25 000–75 000 $</td>
+            <td class="prob-med">MOYENNE</td>
+            <td>T2 2026</td>
+          </tr>
+          <tr>
+            <td><strong>CDEC Saguenay</strong></td>
+            <td>Développement des coopératives et OBNL</td>
+            <td>10 000–25 000 $</td>
+            <td class="prob-med">MOYENNE</td>
+            <td>T2 2026</td>
+          </tr>
+          <tr>
+            <td><strong>Investissement Québec</strong></td>
+            <td>Programme IA &amp; Innovation numérique</td>
+            <td>50 000–150 000 $</td>
+            <td class="prob-med">MOYENNE</td>
+            <td>T3 2026</td>
+          </tr>
+          <tr>
+            <td><strong>CRSNG / Mitacs</strong></td>
+            <td>Partenariat université–entreprise (UQAC)</td>
+            <td>20 000–60 000 $</td>
+            <td class="prob-med">MOYENNE</td>
+            <td>T2–T3 2026</td>
+          </tr>
+          <tr>
+            <td><strong>FondAction</strong></td>
+            <td>Fonds d'investissement coopératif</td>
+            <td>30 000–100 000 $</td>
+            <td class="prob-low">FAIBLE–MOY.</td>
+            <td>T4 2026</td>
+          </tr>
+          <tr>
+            <td><strong>ITHQ / FCEI / autres sectoriels</strong></td>
+            <td>Programmes PME sectoriels</td>
+            <td>5 000–20 000 $</td>
+            <td class="prob-low">FAIBLE–MOY.</td>
+            <td>T3–T4 2026</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="callout">
+        <div class="callout-kw">Potentiel total de financement</div>
+        <p>En combinant les 3 sources à probabilité élevée (Promotion Saguenay + SADC + DEC), GEO Boost peut espérer obtenir entre <strong>80 000 et 195 000 $</strong> de financement public. La demande actuelle de 85 000 $ représente un objectif conservateur et très accessible dans cet écosystème.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- 09 — Justification stratégique -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">09</div>
+      <div class="sec-info">
+        <div class="sec-kw">Strategic Rationale</div>
+        <div class="sec-ttl">Justification stratégique</div>
+        <div class="sec-dsc">8 arguments pour le modèle coopérative + étudiants + franchise</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <p>Le modèle d'affaires de GEO Boost repose sur trois piliers stratégiques complémentaires qui se renforcent mutuellement : la structure coopérative, le partenariat académique avec l'UQAC, et le modèle de franchise régionale.</p>
+
+      <div class="arg-grid">
+        <div class="arg-card">
+          <div class="arg-n">01</div>
+          <div class="arg-ttl">Accès prioritaire aux subventions</div>
+          <div class="arg-dsc">Le statut de coopérative d'économie sociale ouvre l'accès à des programmes de financement fermés aux entreprises traditionnelles (CDEC, FondAction, CDÉACF, programmes provinciaux d'économie sociale). Avantage compétitif structurel et durable.</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-n">02</div>
+          <div class="arg-ttl">Scalabilité nationale par franchise</div>
+          <div class="arg-dsc">Le modèle franchise permet d'étendre la couverture géographique sans diluer la qualité ni la culture d'entreprise. Chaque franchisé reçoit la méthodologie, les outils et la formation — GEO Boost conserve le contrôle de la marque et des standards.</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-n">03</div>
+          <div class="arg-ttl">Pipeline R&D UQAC</div>
+          <div class="arg-dsc">Le partenariat avec l'UQAC crée un flux constant de talent qualifié (stages, projets de fin d'études, maîtrises en IA) et positionne GEO Boost comme acteur clé de l'écosystème d'innovation régional — un argument fort pour les bailleurs de fonds publics.</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-n">04</div>
+          <div class="arg-ttl">Marché PME sous-servi — vide à combler</div>
+          <div class="arg-dsc">Les 250 000+ PME québécoises n'ont pas accès aux agences GEO spécialisées. GEO Boost comble ce vide avec une offre accessible, locale et en français. Avantage compétitif durable car les grandes agences ne descendront pas à ce niveau de marché avant 18–24 mois.</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-n">05</div>
+          <div class="arg-ttl">Timing de marché optimal</div>
+          <div class="arg-dsc">La fenêtre d'opportunité est de 18–24 mois avant que les grandes agences descendent dans le marché des PME avec des offres compétitives. GEO Boost peut s'établir comme la référence régionale pendant cette période et créer une barrière à l'entrée par la notoriété.</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-n">06</div>
+          <div class="arg-ttl">Revenus récurrents (MRR) — visibilité financière</div>
+          <div class="arg-dsc">Le modèle par abonnement mensuel (Monthly Recurring Revenue) garantit une visibilité financière à 3–12 mois, réduit le risque opérationnel et facilite la planification des ressources. Les contrats de 6–12 mois créent une base de revenus prévisibles dès le mois 3.</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-n">07</div>
+          <div class="arg-ttl">Barrière technologique — propriété intellectuelle</div>
+          <div class="arg-dsc">Les outils propriétaires (pipeline d'audit LLM automatisé, système de monitoring, générateur de rapports, base de données de benchmarks sectoriels) constituent une propriété intellectuelle défendable et difficile à répliquer rapidement par un concurrent entrant.</div>
+        </div>
+        <div class="arg-card">
+          <div class="arg-n">08</div>
+          <div class="arg-ttl">Impact économique régional mesurable</div>
+          <div class="arg-dsc">En aidant les PME saguenayennes à remporter des contrats B2B qu'elles auraient perdus faute de visibilité IA, GEO Boost contribue directement à l'économie locale. Cet impact est quantifiable (revenus générés par les clients) — argument décisif pour les subventions régionales.</div>
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <!-- 10 — Plan d'action -->
+  <details class="sec">
+    <summary>
+      <div class="sec-num">10</div>
+      <div class="sec-info">
+        <div class="sec-kw">Action Plan</div>
+        <div class="sec-ttl">Plan d'action &amp; indicateurs de performance</div>
+        <div class="sec-dsc">Prochaines étapes T1–T2 2026 et KPI de succès</div>
+      </div>
+      <div class="sec-arrow">›</div>
+    </summary>
+    <div class="sec-body">
+      <div class="sub-label">Actions prioritaires — T1 2026</div>
+      <div class="tbl-wrap action-table">
+        <table class="t">
+          <tr><th>#</th><th>Action</th><th>Responsable</th><th>Délai</th><th>Priorité</th></tr>
+          <tr>
+            <td>1</td>
+            <td>Déposer la demande formelle à Promotion Saguenay avec ce plan d'affaires</td>
+            <td>H. Lavrik</td>
+            <td>Mars 2026</td>
+            <td class="lime">CRITIQUE</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Constituer officiellement la coopérative (acte notarié)</td>
+            <td>Notaire + H. Lavrik</td>
+            <td>Mars 2026</td>
+            <td class="lime">CRITIQUE</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Signer l'accord de partenariat UQAC (premier étudiant en stage)</td>
+            <td>H. Lavrik + UQAC</td>
+            <td>Avril 2026</td>
+            <td style="color:#f0f0f0">HAUTE</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Déployer le pipeline d'audit LLM v1.0 (outil propriétaire)</td>
+            <td>Équipe technique</td>
+            <td>Avril 2026</td>
+            <td style="color:#f0f0f0">HAUTE</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Acquérir les 3 premiers clients payants (campagne LinkedIn + audits blitz)</td>
+            <td>H. Lavrik</td>
+            <td>Mai 2026</td>
+            <td style="color:#f0f0f0">HAUTE</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Déposer demande SADC + CDEC en parallèle</td>
+            <td>H. Lavrik</td>
+            <td>Avril–Mai 2026</td>
+            <td style="color:#aaa">MOYENNE</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Lancer campagne LinkedIn (100 audits blitz gratuits en 90 jours)</td>
+            <td>H. Lavrik</td>
+            <td>En continu</td>
+            <td style="color:#aaa">MOYENNE</td>
+          </tr>
+        </table>
+      </div>
+
+      <div class="sub-label">Indicateurs de performance clés (KPI)</div>
+      <div class="stat-row">
+        <div class="stat-box">
+          <div class="stat-val">3</div>
+          <div class="stat-lbl">Clients payants — mois 3</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">10</div>
+          <div class="stat-lbl">Clients actifs — mois 12</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">30 k$</div>
+          <div class="stat-lbl">MRR cible — mois 12</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">3</div>
+          <div class="stat-lbl">Étudiants UQAC intégrés — an 1</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">1</div>
+          <div class="stat-lbl">Franchise pilote lancée — an 2</div>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-kw">Vision 2027</div>
+        <p>À 24 mois, GEO Boost vise <strong>3 franchises régionales actives</strong> (Saguenay, Québec, Montréal-Laval), un portefeuille de <strong>50+ clients récurrents</strong>, un MRR de <strong>100 000+ $</strong>, et un outil d'audit LLM reconnu comme standard de référence au Québec. La coopérative sera auto-suffisante et en mesure de financer sa propre R&D via les revenus d'exploitation.</p>
+      </div>
+    </div>
+  </details>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p><strong style="color:var(--lime)">GEO Boost</strong> &mdash; Coopérative d'économie sociale</p>
+    <p>Chicoutimi, Saguenay&ndash;Lac-Saint-Jean, Québec, Canada</p>
+    <p>Contact : <a href="mailto:pr.expert4488@gmail.com">pr.expert4488@gmail.com</a></p>
+    <div class="footer-conf">Document confidentiel &mdash; Plan d'affaires v1.0 &mdash; Février 2026<br>Généré par Lavrik GEO Intelligence System &mdash; Ne pas distribuer sans autorisation</div>
+  </div>
+
+</div>
+</body>
+</html>
